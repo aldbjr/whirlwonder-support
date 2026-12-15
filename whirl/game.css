@@ -1,0 +1,86 @@
+@font-face {
+  font-family: Baloo;
+  src: url(Baloo2.ttf) format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}
+body { background:#fffaf0; color:#301451; font-family:system-ui,sans-serif; font-size:17px }
+.site { max-width:1200px; width:calc(100% - 64px); margin:auto }
+.site .top { padding:18px 0; gap:14px; flex-wrap:wrap }
+.top .brand, .game h1, .game h2, .game h3, .game .button { font-family:Baloo,system-ui,sans-serif; font-weight:800 }
+.top .brand { font-size:1.55rem; line-height:1 }
+.brand img { border-radius:12px }
+.site .language { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+.language a, .footer a { display:inline-flex; min-height:44px; align-items:center }
+.site .language [aria-current] { color:#482078 }
+.language .support { margin-right:12px }
+.cover { isolation:isolate; overflow:hidden; position:relative; border-radius:36px; display:grid;
+  grid-template-columns:1fr 1.05fr; background:linear-gradient(115deg,#f3e5ff 6%,#ecd9ff 40%,#ffcdb4); }
+.copy { align-self:center; padding:clamp(28px,5vw,68px) 0 clamp(32px,5vw,68px) clamp(28px,5vw,62px); z-index:1 }
+.game .eyebrow { font-size:.8rem; letter-spacing:.11em; color:#64339b }
+.game h1 { font-size:clamp(3.2rem,6.1vw,5.15rem); letter-spacing:-.042em; line-height:.97; margin:18px 0 }
+.game h1 span { color:#8031ab; display:block }
+.game p { line-height:1.57; margin:0 }
+.copy>p { font-size:1.13rem; max-width:435px; margin-bottom:22px }
+.game .button { font-size:1.13rem; padding:10px 24px; background:#6624a1; border-radius:30px; box-shadow:0 4px 0 #411667 }
+.game .button:hover { background:#511786 }
+.stage { position:relative; min-height:440px; display:grid; place-items:center }
+.stage::before { content:""; position:absolute; inset:0 0 0 -19%; z-index:-1;
+  background:center / cover no-repeat url(laboratory.png);
+  mask-image:linear-gradient(90deg, transparent, #000 35%) }
+.vessel { position:absolute; bottom:3%; width:min(84%,495px); max-height:84%; aspect-ratio:1 }
+.vessel::before { content:""; position:absolute; left:7%; bottom:11%; width:86%; height:12%;
+ background:radial-gradient(ellipse,#4b18697a,transparent 71%) }
+.vessel img { position:absolute; width:100%; top:1%; left:0 }
+.vessel .foam { width:73%; height:65%; top:-12%; left:13.5% }
+.vessel .blub { width:30%; left:2%; top:24%; transform:rotate(-12deg); filter:drop-shadow(0 6px 6px #4a197639) }
+.vessel .spark { width:13%; left:79%; top:4%; transform:rotate(15deg) }
+.vessel .small-star { width:7%; left:19%; top:8%; transform:rotate(-18deg) }
+.vessel .spark, .vessel .small-star { filter:brightness(0) invert(90%) sepia(83%) saturate(1303%) hue-rotate(326deg) drop-shadow(0 1px 5px white) }
+.caption { position:absolute; bottom:15px; right:22px; background:#fff9edeb; color:#481763; font-size:.8rem; font-weight:700; border-radius:24px; padding:4px 12px }
+.game h2 { margin:0; font-size:clamp(1.95rem,4vw,2.7rem); line-height:1.08; letter-spacing:-.025em }
+.how { padding:60px 0 52px; text-align:center }
+.how ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; margin:28px 0 0; padding:0; list-style:none }
+.how li { max-width:345px; margin:auto; align-self:start; margin-top:0 }
+.how img { width:96px; height:96px; object-fit:contain; filter:drop-shadow(0 6px 4px #5422781a) }
+.how li:nth-child(2) img { transform:rotate(10deg) }
+.game h3 { margin:4px 0 7px; font-size:1.53rem; line-height:1.1 }
+.how p { color:#4e3b62 }
+.parents { display:grid; grid-template-columns:1fr 1.4fr; gap:24px 48px; align-items:center; padding:40px 5%; border-radius:28px; background:#e2f6ef }
+.parents h2 { margin-top:9px; font-size:2rem }
+.parents p + p { margin-top:10px }
+.parents a { display:inline-block; font-weight:700; padding-top:12px; text-wrap:balance }
+.site .footer { margin-top:32px; align-items:center; padding-top:16px }
+.site .footer nav { display:flex; flex-wrap:wrap; gap:0 22px }
+@media(min-width:861px) and (max-width:1070px){
+  .vessel { bottom:7%; width:93% }
+}
+@media(max-width:860px) {
+  .site { width:calc(100% - 36px) }
+  .cover { display:flex; flex-direction:column; border-radius:26px }
+  .copy { padding:32px 22px 4px; text-align:center }
+  .copy p { max-width:540px; margin:0 auto 15px; font-size:1.02rem }
+  .game h1 { font-size:clamp(2.6rem,9vw,4.1rem); margin:12px 0 }
+  .stage { min-height:0; height:clamp(280px,86vw,410px) }
+  .stage::before { inset:-1px 0 0; mask-image:linear-gradient(transparent,#000 38%) }
+  .vessel { width:auto; height:80%; bottom:0 }
+  .caption { bottom:10px; right:14px; font-size:.7rem }
+  .how { padding:38px 0 }
+  .how ol { gap:20px }
+  .parents { grid-template-columns:auto; gap:12px; padding:26px }
+}
+@media(max-width:670px) {
+  .site .top { justify-content:center; padding:13px 0 6px; gap:2px }
+  .site .language { width:100%; justify-content:center; gap:10px; font-size:.88rem }
+  .game .eyebrow { font-size:.71rem }
+  .how ol { grid-template-columns:auto; gap:28px }
+  .how li { max-width:400px }
+  .site .footer { margin-top:20px }
+  .game .button { white-space:normal }
+}
+@media(max-width:360px) {
+  .site { width:calc(100% - 24px) }
+  .copy { padding-inline:12px }
+  .game h1 { font-size:2.33rem }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
